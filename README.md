@@ -56,35 +56,34 @@ Open the URL shown in the terminal, typically:
 
 - http://localhost:5173
 
-## 3) Lint the code
 
-```bash
-# pnpm
-pnpm lint
+## How to use the app
 
-# or npm
-npm run lint
+1) Browse all products
+- On the home page (`/`), you will see a list/grid of products.
+- Each product card shows the image, name, and price with a `Details` button.
 
-# or yarn
-yarn lint
-```
+2) View product details
+- Click the `Details` button on a product card to open its detail page at route `/product/:id`.
+- The detail page shows the larger image, title, price, category, and description.
 
-## 4) Build for production
+3) Add to cart
+- On the detail page, click `Add to Cart` to add one unit of the product to your cart.
+- A toast will briefly show: "Added to cart successfully".
+- The cart is stored in your browser’s localStorage under the key `cart` and persists across reloads.
 
-Type-checks and creates a production build in `dist/`.
+4) Buy now
+- Click `Buy Now` on the detail page to add the item to the cart and immediately navigate to the cart page (`/cart`).
 
-```bash
-# pnpm
-pnpm build
+5) Manage your cart
+- On the cart page:
+  - Use `-` and `+` to decrease/increase quantity (minimum 1).
+  - Click `Remove` to delete an item from the cart.
+  - Click `Clear` to empty the entire cart.
+  - Click `Checkout` to simulate placing an order (shows a confirmation alert).
+- Use the `← Continue Shopping` link to go back to the products list.
 
-# or npm
-npm run build
 
-# or yarn
-yarn build
-```
-
-## 5) Preview the production build
 
 Serves the built `dist/` locally to verify the production output.
 
@@ -113,27 +112,3 @@ yarn preview
 - `vite.config.ts` — Vite configuration
 - `tsconfig*.json` — TypeScript configs
 
-## Troubleshooting
-
-- If the dev server port is in use, Vite will suggest another port or you can specify one:
-  ```bash
-  pnpm dev -- --port 5174
-  ```
-- If you see TypeScript or ESLint errors, run `pnpm lint` and check `tsconfig.app.json`/`tsconfig.node.json` for configuration.
-
----
-
-## Appendix: Original Vite Template Notes
-
-This project was created from the React + TypeScript + Vite template. The original template notes are retained below for reference.
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-React Compiler: The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-Expanding the ESLint configuration: For production apps, consider enabling type-aware rules using `tseslint.configs.recommendedTypeChecked` or `strictTypeChecked` and optionally stylistic rules.
